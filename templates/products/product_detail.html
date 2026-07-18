@@ -1,0 +1,107 @@
+{% extends "products/base.html" %}
+
+{% block title %}{{ product.name }} — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+
+    <div class="product-detail">
+      <div>
+        <div class="product-gallery-main">
+          {% with product.images.first as main_img %}
+            {% if main_img %}
+              <img src="{{ main_img.image.url }}" alt="{{ main_img.alt_text|default:product.name }}" id="mainImage">
+            {% else %}
+              <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);">
+                Photo coming soon
+              </div>
+            {% endif %}
+          {% endwith %}
+        </div>
+        {% if product.images.count > 1 %}
+          <div class="product-gallery-thumbs">
+            {% for img in product.images.all %}
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}"
+                   onclick="document.getElementById('mainImage').src = this.src">
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <span class="eyebrow">{{ product.category.name|default:"Collection" }}</span>
+        <h1>{{ product.name }}</h1>
+        
+
+        <span class="stock-status {{ product.stock_status }}">
+          {{ product.get_stock_status_display }}
+        </span>
+
+        {% if product.is_on_sale %}
+          <div style="display:flex; align-items:baseline; gap:12px;">
+            <p class="price" style="font-size:1.8rem; margin-bottom:0;">₹{{ product.price }}</p>
+            <span style="text-decoration:line-through; color:var(--color-text-muted); font-size:1.1rem;">₹{{ product.original_price }}</span>
+            <span class="badge" style="position:static; display:inline-block;">{{ product.discount_percentage }}% OFF</span>
+          </div>
+        {% else %}
+          <p class="price" style="font-size:1.8rem;">₹{{ product.price }}</p>
+        {% endif %}
+
+        {% if product.description %}
+          <p>{{ product.description }}</p>
+        {% endif %}
+
+        <table class="spec-table">
+          {% if product.fabric %}<tr><td>Fabric</td><td>{{ product.fabric }}</td></tr>{% endif %}
+          {% if product.color %}<tr><td>Colour</td><td>{{ product.color }}</td></tr>{% endif %}
+          {% if product.size %}<tr><td>Size</td><td>{{ product.size }}</td></tr>{% endif %}
+          {% if product.blouse_details %}<tr><td>Blouse</td><td>{{ product.blouse_details }}</td></tr>{% endif %}
+        </table>
+
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text={{ whatsapp_message|urlencode }}"
+           target="_blank" rel="noopener" class="btn btn-whatsapp">
+          Enquire on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    {% if product.has_video_content %}
+      <div class="product-video-block">
+        <div class="section-heading" style="text-align:left; margin-bottom:20px;">
+          <span class="eyebrow">See It In Motion</span>
+          <h2 style="font-size:1.5rem;">Watch This Piece</h2>
+        </div>
+
+        {% if product.video %}
+          <video controls preload="metadata" style="max-width:420px;">
+            <source src="{{ product.video.url }}" type="video/mp4">
+            Your browser doesn't support embedded video. You can still enquire on WhatsApp above.
+          </video>
+        {% endif %}
+
+        {% if product.reel_url %}
+          <div style="margin-top: {% if product.video %}20px{% else %}0{% endif %};">
+            <blockquote class="instagram-media" data-instgrm-permalink="{{ product.reel_url }}" data-instgrm-version="14" style="max-width:420px; margin:0;"></blockquote>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if related_products %}
+      <div style="margin-top:80px;">
+        <div class="section-heading">
+          <span class="eyebrow">You May Also Like</span>
+          <h2>More From This Category</h2>
+        </div>
+        <div class="product-grid">
+          {% for product in related_products %}
+            {% include "products/_product_card.html" %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

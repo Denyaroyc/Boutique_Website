@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}C&amp;R Luxe Designs{% endblock %}</title>
+  <meta name="description" content="C&amp;R Luxe Designs — bridal & fashion boutique. Sarees, lehengas and accessories, handpicked for you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="{% url 'home' %}" class="brand">C&amp;R <span>Luxe</span> Designs</a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'shop' %}">Shop</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener" class="btn-follow">Follow Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container" style="padding-top: 20px;">
+      {% for message in messages %}
+        <div class="alert-success">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="15" height="10"/><path d="M16 10h4l3 3v4h-7z"/><circle cx="5.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg>
+        <h4>Fast Delivery</h4>
+        <p>Prompt &amp; secure shipping</p>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-4h1a2 2 0 0 1 2 2z"/><path d="M3 19a2 2 0 0 0 2 2h1v-4H5a2 2 0 0 0-2 2z"/></svg>
+        <h4>24/7 Support</h4>
+        <p>Dedicated customer service</p>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z"/></svg>
+        <h4>100% Authentic</h4>
+        <p>Guaranteed genuine quality</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid-expanded">
+        <div>
+          <h4 class="brand-gold" style="text-transform:none; letter-spacing:0.02em; font-size:1.1rem;">C&amp;R Luxe Designs</h4>
+          <p style="font-size:0.88rem; max-width:34ch; margin-top:12px;">Handpicked sarees, lehengas and accessories — tailored for the moments that matter.</p>
+          <p style="font-size:0.8rem; max-width:32ch; color:rgba(247,243,234,0.5);">Mariyil Buildings, near Ashirvad Cinemas, Iyyattil Junction, Shenoys, Kochi, Kerala 682011</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="{% url 'shop_all' %}">Shop All</a>
+          <a href="{% url 'shop_all' %}?collection=new">New Arrivals</a>
+          <a href="{% url 'shop_all' %}?collection=bridal">Bridal Collection</a>
+          <a href="{% url 'about' %}">About Us</a>
+        </div>
+        <div>
+          <h4>Customer Care</h4>
+          <a href="{% url 'contact' %}">Contact Us</a>
+          <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+          <a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div>
+          <h4>Stay Updated</h4>
+          <p style="font-size:0.85rem; color:rgba(247,243,234,0.6); margin-bottom:0;">Join our mailing list for exclusive updates and new collection previews.</p>
+          <form class="newsletter-form" action="{% url 'contact' %}" method="get">
+            <input type="email" name="newsletter_email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="newsletter-note">We'll never share your email. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; {% now "Y" %} C&amp;R Luxe Designs. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script async src="//www.instagram.com/embed.js"></script>
+
+  <script>
+    // Scroll-reveal: fade/slide elements into view as the user scrolls
+    (function () {
+      var revealEls = document.querySelectorAll('.reveal');
+      if (!revealEls.length) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+
+    // Smooth page fade-out when navigating to another page on this site
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || link.target === '_blank' || link.hasAttribute('download')) return;
+        if (href.startsWith('http') && !href.startsWith(window.location.origin)) return;
+        e.preventDefault();
+        document.body.classList.add('page-fade-out');
+        setTimeout(function () { window.location.href = href; }, 200);
+      });
+    })();
+  </script>
+
+</body>
+</html>

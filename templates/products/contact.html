@@ -1,0 +1,62 @@
+{% extends "products/base.html" %}
+
+{% block title %}Contact — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Contact Us</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-form">
+        <form method="post">
+          {% csrf_token %}
+          <label for="id_name">Name</label>
+          {{ form.name }}
+          <label for="id_email">Email</label>
+          {{ form.email }}
+          <label for="id_message">Message</label>
+          {{ form.message }}
+          <button type="submit" class="btn btn-gold">Send Enquiry</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="info-block">
+          <span class="eyebrow">Phone</span>
+          <p><a href="tel:+919567079669" style="color:var(--color-wine);">+91 95670 79669</a></p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Email</span>
+          <p><a href="mailto:crluxdesigns@gmail.com" style="color:var(--color-wine);">crluxdesigns@gmail.com</a></p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">WhatsApp</span>
+          <p><a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener" style="color:var(--color-wine);">Message us directly</a> — the fastest way to check availability on any piece.</p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Instagram</span>
+          <p><a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener" style="color:var(--color-wine);">@cr.luxedesigns</a></p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Visit Us</span>
+          <p>CR Luxe Designs, Mariyil Buildings, near Ashirvad Cinemas,<br>
+          opposite to Bank Of India, Iyyattil Junction, Shenoys,<br>
+          Kochi, Ernakulam, Kerala 682011, India</p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Business Hours</span>
+          <p>
+            Monday – Friday: 10:00 AM – 7:30 PM<br>
+            Saturday: 10:00 AM – 7:30 PM<br>
+            Sunday: 11:00 AM – 6:00 PM
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

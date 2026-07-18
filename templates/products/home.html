@@ -1,0 +1,169 @@
+{% extends "products/base.html" %}
+{% load static %}
+
+{% block title %}C&amp;R Luxe Designs — Bridal & Fashion Boutique{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow" style="color: var(--color-gold);">C&amp;R Luxe Designs</span>
+      <h1>Fabric, thread &amp; ceremony — curated for you.</h1>
+      <p class="lede">A handpicked edit of sarees, lehengas and accessories, chosen piece by piece for weddings, festivals and the everyday moments worth dressing up for.</p>
+      <div class="hero-actions">
+        <a href="{% url 'shop_all' %}" class="btn btn-gold">Shop the Collection</a>
+        <a href="{% url 'shop_all' %}?collection=bridal" class="btn btn-outline">Bridal Edit</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      {% if hero_images %}
+        {% for img in hero_images %}
+          <div class="hero-slide">
+            <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:img.product.name }}">
+          </div>
+        {% endfor %}
+        <style>{{ hero_css|safe }}</style>
+      {% else %}
+        <span class="hero-visual-text">Every piece, chosen by hand.<br>Enquire directly on WhatsApp.</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% include "products/_thread_divider.html" %}
+
+<div class="promo-strip reveal">
+  <a href="{% url 'shop_all' %}?collection=new" class="promo-tile"><span>New Arrivals</span></a>
+  <a href="{% url 'shop_all' %}?collection=bridal" class="promo-tile"><span>Bridal Collection</span></a>
+  <a href="{% url 'shop_all' %}" class="promo-tile"><span>Best Sellers</span></a>
+</div>
+
+{% include "products/_thread_divider.html" %}
+
+<section class="section reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Browse By</span>
+      <h2>Categories</h2>
+    </div>
+
+    {% if categories %}
+      <div class="category-grid">
+        {% for cat in categories %}
+          <a href="{% url 'category_detail' cat.slug %}" class="category-tile" {% if cat.image %}style="background-image: url('{{ cat.image.url }}');"{% endif %}>
+            <div class="category-tile-content">
+              <h3>{{ cat.name }}</h3>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Categories will appear here once added in the admin panel.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% include "products/_thread_divider.html" %}
+
+{% if video_products %}
+<section class="section reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">See It In Motion</span>
+      <h2>Watch and Shop</h2>
+    </div>
+    <div class="watch-shop-scroll">
+      {% for product in video_products %}
+        <a href="{{ product.get_absolute_url }}" class="watch-tile">
+          {% with product.images.first as img %}
+            {% if img %}
+              <img src="{{ img.image.url }}" alt="{{ product.name }}">
+            {% else %}
+              <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);font-size:0.8rem;text-align:center;padding:10px;">{{ product.name }}</div>
+            {% endif %}
+          {% endwith %}
+          <span class="play-icon"></span>
+          <span class="watch-label">{{ product.name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "products/_thread_divider.html" %}
+{% endif %}
+
+<section class="section reveal" style="background: var(--color-ivory-dim);">
+  <div class="container">
+    <div class="announcement">
+      <div class="announcement-visual">
+        <div class="photo-back">Photo goes here</div>
+        <div class="photo-front">Photo goes here</div>
+      </div>
+      <div class="announcement-content">
+        <span class="eyebrow">New Launch Alert</span>
+        <h2>Something beautiful is coming</h2>
+        <p style="color: var(--color-text-muted); max-width: 46ch;">
+          Our new collection is arriving soon — handpicked pieces designed to make
+          your festive and bridal moments truly unforgettable. Stay tuned for the reveal.
+        </p>
+        <a href="{% url 'contact' %}" class="btn btn-gold">Discover More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "products/_thread_divider.html" %}
+
+<section class="section reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Fresh In</span>
+      <h2>New Arrivals</h2>
+    </div>
+
+    {% if new_arrivals %}
+      <div class="product-grid">
+        {% for product in new_arrivals %}
+          {% include "products/_product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>New arrivals will appear here as soon as they're added in the admin panel.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% include "products/_thread_divider.html" %}
+
+<section class="section reveal" style="background: var(--color-ivory-dim);">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Handpicked</span>
+      <h2>Featured Pieces</h2>
+    </div>
+
+    {% if featured_products %}
+      <div class="product-grid">
+        {% for product in featured_products %}
+          {% include "products/_product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Featured pieces will appear here once marked "Featured" in the admin panel.</p>
+      </div>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:44px;">
+      <a href="{% url 'shop_all' %}" class="btn btn-gold">View Full Collection</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

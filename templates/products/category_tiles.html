@@ -1,0 +1,36 @@
+{% extends "products/base.html" %}
+
+{% block title %}{{ category.name }} — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Browse By</span>
+      <h2>{{ category.name }}</h2>
+    </div>
+
+    {% if subcategories %}
+      <div class="category-grid">
+        {% for sub in subcategories %}
+          <a href="{% url 'category_detail' sub.slug %}" class="category-tile" {% if sub.image %}style="background-image: url('{{ sub.image.url }}');"{% endif %}>
+            <div class="category-tile-content">
+              <h3>{{ sub.name }}</h3>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No sub-types added yet for {{ category.name }}.</p>
+      </div>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:44px;">
+      <a href="{% url 'shop_all' %}?category={{ category.slug }}" class="btn btn-outline" style="border-color:var(--color-forest); color:var(--color-forest);">
+        See All {{ category.name }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

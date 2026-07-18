@@ -1,0 +1,32 @@
+{% extends "products/base.html" %}
+
+{% block title %}{{ category.name }} — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      {% if category.parent %}
+        <span class="eyebrow"><a href="{% url 'category_detail' category.parent.slug %}" style="color:inherit;">{{ category.parent.name }}</a> — {{ category.name }}</span>
+      {% else %}
+        <span class="eyebrow">Collection</span>
+      {% endif %}
+      <h2>{{ category.name }}</h2>
+    </div>
+
+    {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+          {% include "products/_product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No pieces here yet</h3>
+        <p>New pieces are added regularly — check back soon, or enquire directly and we'll help you find what you're looking for.</p>
+        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

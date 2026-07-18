@@ -1,0 +1,72 @@
+{% extends "products/base.html" %}
+
+{% block title %}Shop — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">The Collection</span>
+      <h2>Shop</h2>
+    </div>
+
+    <form class="search-box" method="get">
+      <input type="text" name="q" placeholder="Search by name..." value="{{ search_query }}">
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="filter-bar">
+      <a href="{% url 'shop_all' %}" class="filter-pill {% if not active_category %}active{% endif %}">All</a>
+      {% for cat in categories %}
+        {% if cat.subcategories.all %}
+          <a href="{% url 'category_detail' cat.slug %}" class="filter-pill">{{ cat.name }}</a>
+        {% else %}
+          <a href="?category={{ cat.slug }}" class="filter-pill {% if active_parent_category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+        {% endif %}
+      {% endfor %}
+      <a href="?collection=new" class="filter-pill">New Arrivals</a>
+      <a href="?collection=bridal" class="filter-pill">Bridal</a>
+    </div>
+
+    {% for cat in categories %}
+      {% if active_parent_category == cat.slug and cat.subcategories.all %}
+        <div class="filter-bar" style="margin-top:-24px;">
+          {% for sub in cat.subcategories.all %}
+            <a href="?category={{ sub.slug }}" class="filter-pill" style="font-size:0.7rem; opacity:0.85; {% if active_category == sub.slug %}background:var(--color-forest);color:var(--color-ivory);{% endif %}">{{ sub.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if has_active_filter %}
+
+      {% if products %}
+        <div class="product-grid">
+          {% for product in products %}
+            {% include "products/_product_card.html" %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h3>No pieces found</h3>
+          <p>Try a different search or browse all categories. New pieces are added regularly — you can also enquire directly and we'll help you find what you're looking for.</p>
+          <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+        </div>
+      {% endif %}
+
+    {% else %}
+
+      <div class="category-grid" style="margin-top:8px;">
+        {% for cat in categories %}
+          <a href="{% url 'category_detail' cat.slug %}" class="category-tile" {% if cat.image %}style="background-image: url('{{ cat.image.url }}');"{% endif %}>
+            <div class="category-tile-content">
+              <h3>{{ cat.name }}</h3>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

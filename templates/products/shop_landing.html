@@ -1,0 +1,34 @@
+{% extends "products/base.html" %}
+
+{% block title %}Shop — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Browse By</span>
+      <h2>Shop by Category</h2>
+    </div>
+
+    {% if categories %}
+      <div class="category-grid">
+        {% for cat in categories %}
+          <a href="{% url 'category_detail' cat.slug %}" class="category-tile" {% if cat.image %}style="background-image: url('{{ cat.image.url }}');"{% endif %}>
+            <div class="category-tile-content">
+              <h3>{{ cat.name }}</h3>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>Categories will appear here once added in the admin panel.</p>
+      </div>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:44px;">
+      <a href="{% url 'shop_all' %}" class="btn btn-gold">Explore More</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

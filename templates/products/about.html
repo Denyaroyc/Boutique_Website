@@ -1,0 +1,54 @@
+{% extends "products/base.html" %}
+
+{% block title %}About — C&amp;R Luxe Designs{% endblock %}
+
+{% block content %}
+
+<section class="about-hero reveal">
+  <div class="container">
+    <span class="eyebrow">Our Story</span>
+    <h1>About C&amp;R Luxe Designs</h1>
+    <p>
+      C&amp;R Luxe Designs began with a simple belief: that every saree, lehenga and
+      accessory should feel like it was chosen just for you. Rooted in Kochi,
+      each piece in our collection is handpicked for its craftsmanship, fabric
+      and detail — so whether you're dressing for a wedding, a festival, or a
+      moment worth remembering, you're wearing something considered, not just bought.
+    </p>
+  </div>
+</section>
+
+{% include "products/_thread_divider.html" %}
+
+<section class="section reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">What We Stand For</span>
+      <h2>Our Values</h2>
+    </div>
+    <div class="values-grid">
+      <div>
+        <h3>Handpicked Quality</h3>
+        <p>Every piece is personally selected for fabric, finish and craftsmanship before it reaches our collection.</p>
+      </div>
+      <div>
+        <h3>Personal Service</h3>
+        <p>We know our pieces individually — enquire directly and we'll help you find exactly what suits the occasion.</p>
+      </div>
+      <div>
+        <h3>Made to Matter</h3>
+        <p>From bridal wear to festive pieces, we curate for the moments you'll remember.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" style="background: var(--color-forest); color: var(--color-ivory); text-align:center;">
+  <div class="container">
+    <h2 style="color: var(--color-ivory);">Have a piece in mind?</h2>
+    <p style="color: rgba(247,243,234,0.8); max-width: 50ch; margin: 0 auto 28px;">Browse the collection or reach out directly — we're happy to help you find the right piece for your occasion.</p>
+    <a href="{% url 'shop_all' %}" class="btn btn-gold">Shop the Collection</a>
+  </div>
+</section>
+
+{% endblock %}
